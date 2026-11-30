@@ -225,6 +225,8 @@ deixava escolher o baralho.
 
 ## Fase 5 — segurança e robustez
 
+- [x] **CI e cadeia de fornecimento**: token do GitHub só de leitura nos workflows, actions
+  de terceiros fixadas por SHA, Dependabot semanal e `SECURITY.md`
 - [ ] **Trazer as regras publicadas para o repositório**: o `firestore.rules` diz que
   qualquer usuário logado grava tudo, mas as regras publicadas no projeto são outras (achado
   ao testar o TTL; elas também só deixam quem está na sala lê-la). O arquivo precisa voltar a ser a fonte da verdade antes de mexer nelas

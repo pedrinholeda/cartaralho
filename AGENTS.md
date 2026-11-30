@@ -109,6 +109,7 @@ node tool/medir_sons.mjs assets/musicas   # mede as músicas
 | Mudar o documento da sala numa transação quando o valor novo depende do lido | Ler, montar a lista e gravar com `update` em duas etapas (dois jogadores ao mesmo tempo perdem um) |
 | Dar padrão a todo campo novo no `fromJson` | Supor que o documento da sala sempre tem o campo |
 | Rodar `flutter analyze` e `flutter test` antes de dizer que terminou | Editar `CHANGELOG.md`, `ios/Flutter/Generated.xcconfig` ou `GeneratedPluginRegistrant.*` (gerados) |
+| Fixar por SHA toda action de terceiro nova, com a versão em comentário (`docs/DESENVOLVIMENTO.md#cadeia-de-fornecimento`) | Usar `${{ }}` dentro de um `run:` ou dar ao workflow mais que `contents: read` sem precisar |
 
 ## Armadilhas
 
