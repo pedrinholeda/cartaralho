@@ -1,0 +1,26 @@
+# Atualizações semanais e agrupadas: um PR por ecossistema, não um por pacote.
+version: 2
+updates:
+  # Mantém as actions (fixadas por SHA) e o comentário com a versão em dia.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Só minor e patch: as versões maiores (Firebase, Riverpod 3) são migrações planejadas no
+  # docs/ROADMAP.md, cada uma no seu PR.
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dart:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
