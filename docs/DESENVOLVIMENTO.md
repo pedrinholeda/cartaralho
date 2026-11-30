@@ -161,4 +161,19 @@ Commits da `main` e mantém um PR de release com o `CHANGELOG.md` e a versão no
 
 A web é publicada em https://cartaralho.web.app a cada merge na `main` pelo workflow
 `deploy-web.yml` (detalhes e o segredo que ele precisa em [FIREBASE.md](FIREBASE.md#publicar-a-web)).
-Ainda não há build de Android nem de iOS no CI, nem publicação em loja.
+O CI monta o APK num job próprio, e cada release ganha o `cartaralho-vX.Y.Z.apk` anexado.
+Ainda não há build de iOS no CI, nem publicação em loja.
+
+## Cadeia de fornecimento
+
+- Os workflows rodam com o token do GitHub só de leitura (`permissions: contents: read`);
+  o release-please é o único que escreve (abre o PR de release e anexa o APK).
+- Actions de terceiros ficam fixadas por SHA, com a versão num comentário
+  (`subosito/flutter-action@<sha> # v2.23.0`): uma tag pode ser movida, o SHA não. As
+  `actions/*` ficam na versão maior.
+- Valor que vem de fora do script (segredo, saída de outro job) entra no `run:` por `env:`,
+  nunca como `${{ }}` dentro do texto.
+- O Dependabot abre um PR por semana para as actions e outro para os pacotes Dart (só minor
+  e patch; versão maior é migração planejada no roadmap). Passa pelo mesmo CI.
+- Secret scanning e push protection estão ligados no GitHub. Vulnerabilidade se relata pelo
+  [SECURITY.md](../SECURITY.md).
