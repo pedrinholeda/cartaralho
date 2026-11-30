@@ -46,6 +46,7 @@ jobs:
       - name: Anexar o APK na Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.release-please.outputs.tag }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "cartaralho-${{ needs.release-please.outputs.tag }}.apk"
-          gh release upload "${{ needs.release-please.outputs.tag }}" "cartaralho-${{ needs.release-please.outputs.tag }}.apk" --clobber
+          cp build/app/outputs/flutter-apk/app-release.apk "cartaralho-$TAG.apk"
+          gh release upload "$TAG" "cartaralho-$TAG.apk" --clobber
