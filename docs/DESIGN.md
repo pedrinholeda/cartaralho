@@ -1,37 +1,50 @@
 # Design do Cartaralho
 
-**Noite de jogo.** O jogo acontece numa mesa escura, como uma sala com a luz baixa no fim
-da festa. As cartas brilham em cima dela; o vermelho do logo aparece só onde há uma ação a
-fazer; o amarelo marca o juiz e quem ganhou. Tudo é arredondado, macio e responde ao toque.
+**Papel e tinta (Nanquim).** A capa e os menus são claros, num papel creme, como um baralho
+impresso. A partida acontece numa mesa escura, como uma sala com a luz baixa no fim da festa:
+as cartas brilham em cima dela. Nas duas, o laranja ácido do logo aparece só onde há uma ação
+a fazer; o amarelo marca o juiz e quem ganhou. Tudo é arredondado, macio e responde ao toque.
 
 **Fofo por fora, ácido por dentro.** A interface é redonda, gordinha e sorridente: as
 carinhas dos jogadores e os ícones têm olhinhos. As cartas dizem as piores coisas. E de vez
 em quando, algo na mesa olha de volta.
 
 <p>
-  <img src="imagens/inicio.png" width="200" alt="Capa: carta preta 'O jogo de hoje é ____.' com faixa vermelha e, inclinada embaixo, uma carta branca escrita Cartaralho; entre as duas, três carinhas espiam, uma de chapéu de festa; embaixo, Carinhas fofas. Cartas horríveis., e os botões Criar sala e Entrar na sala">
+  <img src="imagens/inicio.png" width="200" alt="Capa em papel creme: o logo (a carta preta e a branca de sorriso de canto com um caninho), o nome Cartaralho em letra gorda, Carinhas fofas. Cartas horríveis. Cada um joga no seu celular., os botões Criar sala (laranja, com sombra de adesivo), Entrar na sala (preto) e Jogar sozinho contra bots (contornado), e quatro carinhas embaixo">
   <img src="imagens/escolha-2.png" width="200" alt="Mão do jogador numa carta Escolha 2: a frase aparece montada na carta preta com as respostas em vermelho; embaixo, a mão em leque com duas cartas escolhidas, numeradas 1 e 2, e o botão Enviar cartas">
   <img src="imagens/resultado.png" width="200" alt="Resultado da rodada: a frase vencedora numa carta amarela com o nome de quem enviou, a outra numa carta branca, e confete caindo">
 </p>
 
 ## Logo
 
-[`marca/logo-carta-escura.png`](marca/logo-carta-escura.png): a carta branca com cara de
-malandra e o ponto de exclamação vermelho, sobre fundo preto. As outras duas propostas
-ficam em `marca/` como registro. Os ícones do app (web e Android) saem dele com
-`dart run flutter_launcher_icons`, configurado no `pubspec.yaml`; trocou o logo, rode de novo.
+<img src="marca/logo-dupla.png" width="96" alt="Logo do Cartaralho: sobre papel creme, uma carta preta de olhos brancos com sombra laranja e, na frente, uma carta branca de sobrancelha levantada e sorriso de canto com um caninho">
+
+**A dupla em adesivo.** A carta preta espia de olhos brancos; a branca, na frente, levanta a
+sobrancelha e sorri de canto, com um caninho: o "fofo por fora, ácido por dentro" num desenho
+só. As cartas são gordinhas, sem contorno, com sombra chapada (laranja na preta, tinta na
+branca), como figurinha. Foi escolhido no canva de identidade, entre seis ideias de ícone,
+seis fundos, seis desenhos de carta e seis rostos.
+
+O logo é desenhado pelo próprio jogo: `LogoCartaralho` e `PintorDoLogo`, em
+[`lib/ui/marca.dart`](../lib/ui/marca.dart), numa grade de 100 por 100. É a fonte única: os
+PNGs em `marca/` saem dele com `flutter test tool/gerar_logo.dart` (`logo-dupla.png` para
+mostrar, `icone-dupla.png` cheio para o sistema recortar e `icone-dupla-frente.png`, a frente
+do ícone adaptativo do Android), e os ícones do app (web e Android) saem dos PNGs com
+`dart run flutter_launcher_icons`, configurado no `pubspec.yaml`. Mexeu no logo, rode os dois.
+Os logos antigos (`logo-carta-escura.png` e as duas propostas) ficam em `marca/` como
+registro.
 
 ## Princípios
 
 - **A carta é a estrela.** A mesa escura some e as cartas aparecem. Texto longo vai numa
   carta; na mesa ficam só títulos curtos, avisos e o placar.
-- **Vermelho é ação.** O botão que faz o jogo andar, a carta escolhida e a resposta montada
-  na frase. Se algo é vermelho, dá para tocar ou foi você que escolheu.
+- **Laranja é ação.** O botão que faz o jogo andar, a carta escolhida e a resposta montada
+  na frase. Se algo é laranja, dá para tocar ou foi você que escolheu.
 - **Amarelo quer dizer "é você" ou "ganhou".** O juiz da rodada e a carta vencedora.
 - **Sempre dá para saber de quem é a vez.** Um aviso curto embaixo do placar diz quem julga
   e o que fazer agora.
 - **A frase pronta antes de enviar.** Enquanto o jogador escolhe, a resposta aparece em
-  vermelho dentro da carta preta.
+  laranja dentro da carta preta.
 - **Tudo tem carinha, menos a carta.** Ícones e avatares sorriem; o texto da carta preta e
   das brancas continua seco e afiado. O fofo nunca entra na frase.
 - **O creepy é raro.** Três sustos pequenos, em momentos certos (abaixo). Nunca no meio da
@@ -43,31 +56,38 @@ ficam em `marca/` como registro. Os ícones do app (web e Android) saem dele com
 
 ## Cores
 
-Em [`lib/ui/tema.dart`](../lib/ui/tema.dart), na extensão `Cores` (`Cores.noite`). Widget
-nenhum usa cor em hexadecimal: pede `Cores.de(context)`. O tema é um só, escuro: a noite é a
-identidade do jogo, não uma preferência do sistema.
+Em [`lib/ui/tema.dart`](../lib/ui/tema.dart), na extensão `Cores`, em duas folhas:
+`Cores.noite` (a partida, o tutorial) e `Cores.papel` (a capa e os menus antes da partida:
+criar sala, entrar na sala, jogar sozinho). A tela vai para o papel dentro de `NoPapel`, que
+troca o tema. Widget nenhum usa cor em hexadecimal: pede `Cores.de(context)`. As cores fixas
+da marca, que o logo usa, ficam em `Marca` (papel `#F5EFE6`, tinta `#16101C`, ácido
+`#F05A1A`).
 
-| token | cor | uso |
-|---|---|---|
-| `mesa` | `#1B1522` | fundo de todas as telas |
-| `superficie` | `#2A2233` | um degrau acima: painéis, avisos, campos, botão secundário |
-| `tintaNaMesa` | `#F3EEF7` | texto e ícones sobre a mesa |
-| `tintaSuave` | `#B9AFC4` | texto de apoio: legendas, dicas, nomes no placar |
-| `carta` | `#FFFFFF` | carta branca |
-| `tintaNaCarta` | `#16121A` | texto da carta branca |
-| `cartaPreta` | `#000000` | carta preta |
-| `tintaNaCartaPreta` | `#FFFFFF` | texto da carta preta |
-| `acao` | `#D7282F` | botão principal, carta escolhida, resposta na frase (o vermelho do logo) |
-| `tintaNaAcao` | `#FFFFFF` | texto no botão principal |
-| `destaque` | `#FFC23A` | juiz da rodada, carta vencedora, foco do teclado |
-| `tintaNoDestaque` | `#2B1A00` | texto sobre o amarelo |
+| token | noite | papel | uso |
+|---|---|---|---|
+| `mesa` | `#18141D` | `#F5EFE6` | fundo da tela |
+| `superficie` | `#2A2430` | `#FFFFFF` | um degrau acima: painéis, avisos, campos, botão secundário |
+| `tintaNaMesa` | `#F5EFE6` | `#16101C` | texto e ícones sobre a mesa |
+| `tintaSuave` | `#B9AFC4` | `#4F4757` | texto de apoio: legendas, dicas, nomes no placar |
+| `carta` | `#FFFFFF` | `#FFFFFF` | carta branca |
+| `tintaNaCarta` | `#16101C` | `#16101C` | texto da carta branca |
+| `cartaPreta` | `#000000` | `#000000` | carta preta |
+| `tintaNaCartaPreta` | `#FFFFFF` | `#FFFFFF` | texto da carta preta |
+| `acao` | `#F05A1A` | `#F05A1A` | botão principal, carta escolhida, resposta na frase (o laranja do logo) |
+| `tintaNaAcao` | `#16101C` | `#16101C` | texto no botão principal (o laranja pede texto escuro) |
+| `destaque` | `#FFC23A` | `#16101C` | juiz da rodada, carta vencedora, foco do teclado |
+| `tintaNoDestaque` | `#2B1A00` | `#F5EFE6` | texto sobre o destaque |
+
+No papel, o botão principal ganha contorno de tinta (o laranja sozinho não chega a 3:1 sobre
+o creme) e, na capa, uma sombra chapada de adesivo (`BotaoAdesivo`), que desce ao apertar.
 
 Cada jogador tem uma cor fixa no avatar, pela posição na sala (`coresDeJogador`): oito tons
-que aparecem bem na mesa escura e não se confundem com o vermelho da ação nem com o amarelo
-do juiz. [`test/ui/contraste_test.dart`](../test/ui/contraste_test.dart) confere que todo par
-de texto passa de 4,5:1 (WCAG AA), que bordas e foco passam de 3:1 e que os traços de cada
-carinha se leem sobre a cor do avatar. Foi esse teste que trocou o vermelho mais claro da proposta
-(`#E5484D`, 3,9:1 com texto branco) pelo vermelho do logo.
+que aparecem bem na mesa escura e não se confundem com o laranja da ação nem com o amarelo
+do juiz. [`test/ui/contraste_test.dart`](../test/ui/contraste_test.dart) confere, nas duas
+folhas, que todo par de texto passa de 4,5:1 (WCAG AA), que bordas e foco passam de 3:1 e que
+os traços de cada carinha se leem sobre a cor do avatar. Foi esse teste que escureceu o laranja
+do canva (`#FF6A2B`, 2,9:1 como contorno da carta escolhida sobre a carta branca) para
+`#F05A1A`, e que antes trocou o vermelho claro da primeira proposta (`#E5484D`).
 
 Medidas em `Medidas`: espaço de 8, margem de 20, raio de carta 16, de painel 22 e de botão
 18, largura máxima do conteúdo 560.
@@ -106,18 +126,19 @@ sem cor, pega a do `IconTheme`. Nada de `Icons.xxx` do Material em tela nova.
 
 ## Tipografia
 
-**Figtree** em tudo, pelo pacote `google_fonts`: arredondada e amigável. 800 nos títulos e
-no texto das cartas, 700 nos botões, 400 a 600 no resto. Os rótulos de botão vão em frase
+**Figtree**, pelo pacote `google_fonts`: arredondada e amigável. 800 nos títulos e no texto
+das cartas, 700 nos botões, 400 a 600 no resto. O nome do jogo vai em **Dela Gothic One**
+(`letraDaMarca`), gorda e expressiva, só no nome e em títulos grandes. Os rótulos de botão vão em frase
 normal ("Criar sala", "Enviar carta"), nunca em Caixa De Título.
 
 ## Componentes
 
 [`lib/ui/cartas.dart`](../lib/ui/cartas.dart):
 
-- `CartaPreta`: a frase da rodada, com a faixa vermelha no topo. Recebe `respostas`, que
-  aparecem em vermelho no lugar das lacunas; a carta que pede mais de uma branca mostra
+- `CartaPreta`: a frase da rodada, com a faixa laranja no topo. Recebe `respostas`, que
+  aparecem em laranja no lugar das lacunas; a carta que pede mais de uma branca mostra
   "Escolha 2".
-- `CartaBranca`: carta da mão (proporção de baralho; sobe e ganha contorno vermelho quando
+- `CartaBranca`: carta da mão (proporção de baralho; sobe e ganha contorno laranja quando
   escolhida; mostra a ordem quando a preta pede mais de uma) ou carta larga com a frase
   inteira (mesa, juiz, resultado; com o nome de quem enviou e em amarelo quando venceu).
   A carta em branco aparece com o convite "carta em branco: toque para escrever", apagado e
@@ -142,7 +163,7 @@ pelo próprio jogo, sem imagem nem biblioteca. São oito olhos (pontos, sono, fe
 arregalados, piscando, apaixonado, malandro), oito bocas (sorriso, risada, susto, língua de
 fora, reta, enjoada, dentuça, de lado), oito enfeites (nada, óculos escuros, boné, chapéu de
 festa, bigode, fone, topete, gravata-borboleta) e bochechas ou não: 1.024 carinhas. Os
-traços vão na tinta do jogador, e só a língua e as bochechas pegam o vermelho. A carinha sai
+traços vão na tinta do jogador, e só a língua e as bochechas pegam o laranja da ação. A carinha sai
 do id do jogador e de quantas vezes ele pediu outra (`Player.avatar`), então é a mesma em
 todos os aparelhos; na sala de espera, tocar na própria carinha ou em "Sortear outra
 carinha" troca, com um pulinho. Chapéu, topete, fone e aba do boné saem do círculo, e quem
@@ -159,7 +180,7 @@ linha. Com "reduzir movimento", tudo fica parado.
 
 **Reações rápidas** ([`reacoes_widget.dart`](../lib/widgets/reacoes_widget.dart)): tocar na
 própria carinha no placar abre, embaixo, cinco reações desenhadas no traço dos ícones:
-risada (amarela), choro, caveira ("Morri"), coração (vermelho) e chocado. A escolhida sobe da
+risada (amarela), choro, caveira ("Morri"), coração (laranja) e chocado. A escolhida sobe da
 carinha e some em 1,8 s, na tela de todo mundo. Só a reação nova sobe; a que já estava quando
 a tela abriu, não.
 
@@ -183,7 +204,7 @@ Quem lidera sozinho a partida (`liderDaSala`) usa a coroa derretendo em cima da 
 - `Entrada`: a carta sobe e aparece, uma vez, na primeira vez que é montada (uma `key` por
   carta faz só as novas animarem).
 - `Virada`: a carta começa de costas (verso preto com borda da cor da mesa) e vira.
-- `Confete`: papéis amarelos, brancos e vermelhos caindo por cima da tela, sem capturar
+- `Confete`: papéis amarelos, brancos e laranja caindo por cima da tela, sem capturar
   toque.
 - `movimentoReduzido(context)`: verdadeiro quando o sistema pede menos movimento; os três
   componentes já respeitam.
@@ -192,7 +213,7 @@ Quem lidera sozinho a partida (`liderDaSala`) usa a coroa derretendo em cima da 
 
 | tela | o que tem |
 |---|---|
-| Capa | "Como jogar" e som em cima; a carta preta e a branca que formam o nome do jogo, com três carinhas espiando entre elas; "Carinhas fofas. Cartas horríveis."; "Criar sala" e "Entrar na sala" embaixo |
+| Capa (no papel) | "Como jogar" e som em cima; o logo e o nome em Dela Gothic One; "Carinhas fofas. Cartas horríveis."; "Criar sala" (adesivo laranja), "Entrar na sala" (tinta) e "Jogar sozinho contra bots" (contornado); quatro carinhas no pé, olhando em volta |
 | Jogar sozinho ([`solo_screen.dart`](../lib/screens/solo_screen.dart)) | os sete bots com carinha e nome, para conhecer a mesa; nome, quantos bots (2 a 4), pontos e os baralhos (a mesma lista de "Criar sala"); "Começar" abre a partida já com você de juiz, e o título vira "Jogo solo" |
 | Tutorial ([`tutorial_screen.dart`](../lib/screens/tutorial_screen.dart)) | três telas (chame a galera, complete a frase, o juiz escolhe) com as cartas de verdade num exemplo; abre sozinho na primeira visita e pelo "Como jogar" ou pelo "?" |
 | Sala de espera | código num painel com "Copiar convite" e copiar código; "Chama a galera" e quantas pessoas faltam ("a mesa já está com fome"); a carinha e o nome de quem entrou, "Sortear outra carinha" e os lugares vazios com olhinhos no escuro; o botão diz quantos faltam |
@@ -285,11 +306,15 @@ carta também vibram de leve.
 
 ## Decisões
 
-- **Por que escuro.** As cartas são brancas e pretas; numa mesa escura elas são o que mais
-  aparece, e o logo já é uma carta sobre fundo preto. A mesa vermelha das versões 0.4 e 0.5
-  cansava a vista e deixava o amarelo do juiz berrante.
-- **Por que um tema só.** Um tema claro precisaria de outra paleta inteira e outra revisão
-  de contraste para pouco ganho; a noite é a identidade.
+- **Por que a mesa é escura.** As cartas são brancas e pretas; numa mesa escura elas são o
+  que mais aparece. A mesa vermelha das versões 0.4 e 0.5 cansava a vista e deixava o amarelo
+  do juiz berrante.
+- **Por que a capa é papel.** Na capa e nos menus não há cartas para fazer brilhar; o papel
+  creme deixa o jogo com cara de baralho impresso, destaca o logo e separa o "antes" (montar a
+  sala) da partida. A segunda paleta custou uma revisão de contraste, que o teste faz nas duas.
+- **Por que laranja, não vermelho nem rosa.** No canva de identidade, o rosa chiclete ficou
+  estridente e o vermelho pesado; o laranja ácido combina com o papel e com a tinta e ainda
+  chama para a ação.
 - **Por que não preto e branco com Helvetica.** É o visual de outro jogo de cartas muito
   conhecido; o Cartaralho precisa ser reconhecido como ele mesmo.
 - **A mão em leque, não em grade.** Na grade cada carta ocupava meia tela e era quase toda

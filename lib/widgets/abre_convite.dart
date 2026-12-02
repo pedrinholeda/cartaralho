@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_provider.dart';
 import '../providers/game_provider.dart';
 import '../screens/join_room_screen.dart';
+import '../ui/tema.dart';
 
 /// Em volta da capa: quando o jogo abre por um link de convite (`?sala=`),
 /// leva para a tela de entrar com o código preenchido, uma vez, assim que o
@@ -43,7 +44,8 @@ class _AbreConviteState extends ConsumerState<AbreConvite> {
       if (!mounted || ref.read(roomIdProvider) != null) return;
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (context) => JoinRoomScreen(codigoInicial: codigo),
+          builder: (context) =>
+              NoPapel(child: JoinRoomScreen(codigoInicial: codigo)),
         ),
       );
     });

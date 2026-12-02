@@ -40,13 +40,15 @@ flutter:
     - assets/sons/
     - assets/musicas/
 
-# Ícones do app gerados a partir do logo escolhido (docs/marca/logo-carta-escura.png).
-# Depois de trocar o logo: dart run flutter_launcher_icons
+# Ícones do app gerados a partir do logo (lib/ui/marca.dart). Depois de mexer
+# no logo: flutter test tool/gerar_logo.dart && dart run flutter_launcher_icons
 flutter_launcher_icons:
-  image_path: docs/marca/logo-carta-escura.png
+  image_path: docs/marca/icone-dupla.png
   android: true
+  adaptive_icon_background: "#F5EFE6"
+  adaptive_icon_foreground: docs/marca/icone-dupla-frente.png
   ios: false
   web:
     generate: true
-    background_color: "#000000"
-    theme_color: "#D7282F"
+    background_color: "#F5EFE6"
+    theme_color: "#F05A1A"
