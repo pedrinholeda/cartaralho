@@ -12,9 +12,9 @@ import '../widgets/retoma_sala.dart';
 import 'solo_screen.dart';
 import 'tutorial_screen.dart';
 import 'game_screen.dart';
-import '../ui/cartas.dart';
 import '../ui/icones.dart';
 import '../ui/jogadores.dart';
+import '../ui/marca.dart';
 import '../ui/olhar.dart';
 import '../ui/musica.dart';
 import '../ui/tema.dart';
@@ -65,6 +65,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
+  void _abrir(Widget tela) => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => NoPapel(child: tela)),
+      );
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
@@ -81,91 +86,96 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     WidgetsBinding.instance
         .addPostFrameCallback((_) => ref.read(musicaProvider).parar());
 
-    final textos = Theme.of(context).textTheme;
-
     return RetomaSala(
       ativo: _convite == null,
       child: AbreConvite(
         codigo: _convite,
-        child: Scaffold(
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: Medidas.larguraMaxima),
-                child: Padding(
-                  padding: const EdgeInsets.all(Medidas.margem),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+        // A capa é papel: clara, como um baralho impresso. A mesa escura
+        // fica para a partida.
+        child: NoPapel(
+          child: Builder(
+            builder: (context) => _capa(context, authState),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _capa(BuildContext context, AsyncValue<Object?> authState) {
+    final textos = Theme.of(context).textTheme;
+    final cores = Cores.de(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: Medidas.larguraMaxima),
+            child: Padding(
+              padding: const EdgeInsets.all(Medidas.margem),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          TextButton.icon(
-                            onPressed: () => abrirTutorial(context),
-                            icon: const IconeFofo(Desenho.ajuda, tamanho: 24),
-                            label: const Text('Como jogar'),
-                          ),
-                          const Spacer(),
-                          const BotaoDeSom(),
-                        ],
+                      TextButton.icon(
+                        onPressed: () => abrirTutorial(context),
+                        icon: const IconeFofo(Desenho.ajuda, tamanho: 24),
+                        label: const Text('Como jogar'),
                       ),
                       const Spacer(),
-                      const _CartasDaCapa(),
-                      const SizedBox(height: 36),
-                      Text(
-                        'Carinhas fofas. Cartas horríveis. '
-                        'Cada um joga no seu celular.',
-                        style: textos.titleMedium?.copyWith(
-                          color: Cores.de(context).tintaSuave,
-                          fontWeight: FontWeight.w500,
-                          height: 1.45,
-                        ),
-                      ),
-                      const Spacer(flex: 2),
-                      if (authState.isLoading)
-                        const Center(child: CircularProgressIndicator())
-                      else if (authState.hasError) ...[
-                        Text('Erro ao conectar', style: textos.titleMedium),
-                        const SizedBox(height: 12),
-                        ElevatedButton(
-                          onPressed: () => FirebaseService.signInAnonymously(),
-                          child: const Text('Tentar novamente'),
-                        ),
-                      ] else ...[
-                        ElevatedButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CreateRoomScreen(),
-                            ),
-                          ),
-                          child: const Text('Criar sala'),
-                        ),
-                        const SizedBox(height: 12),
-                        OutlinedButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const JoinRoomScreen(),
-                            ),
-                          ),
-                          child: const Text('Entrar na sala'),
-                        ),
-                        const SizedBox(height: 4),
-                        TextButton.icon(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const SoloScreen(),
-                            ),
-                          ),
-                          icon: const IconeFofo(Desenho.pessoa, tamanho: 22),
-                          label: const Text('Jogar sozinho contra bots'),
-                        ),
-                      ],
+                      const BotaoDeSom(),
                     ],
                   ),
-                ),
+                  const Spacer(),
+                  const _NomeDoJogo(),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Carinhas fofas. Cartas horríveis. '
+                    'Cada um joga no seu celular.',
+                    textAlign: TextAlign.center,
+                    style: textos.titleMedium?.copyWith(
+                      color: cores.tintaSuave,
+                      fontWeight: FontWeight.w500,
+                      height: 1.45,
+                    ),
+                  ),
+                  const Spacer(flex: 2),
+                  if (authState.isLoading)
+                    const Center(child: CircularProgressIndicator())
+                  else if (authState.hasError) ...[
+                    Text('Erro ao conectar', style: textos.titleMedium),
+                    const SizedBox(height: 12),
+                    BotaoAdesivo(
+                      onPressed: () => FirebaseService.signInAnonymously(),
+                      child: const Text('Tentar novamente'),
+                    ),
+                  ] else ...[
+                    BotaoAdesivo(
+                      onPressed: () => _abrir(const CreateRoomScreen()),
+                      child: const Text('Criar sala'),
+                    ),
+                    const SizedBox(height: 14),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: cores.tintaNaMesa,
+                        foregroundColor: cores.mesa,
+                      ),
+                      onPressed: () => _abrir(const JoinRoomScreen()),
+                      child: const Text('Entrar na sala'),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        side: BorderSide(color: cores.tintaNaMesa, width: 2),
+                      ),
+                      onPressed: () => _abrir(const SoloScreen()),
+                      icon: const IconeFofo(Desenho.pessoa, tamanho: 22),
+                      label: const Text('Jogar sozinho contra bots'),
+                    ),
+                  ],
+                  const SizedBox(height: 22),
+                  const _CarinhasDaCapa(),
+                ],
               ),
             ),
           ),
@@ -175,8 +185,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-class _CartasDaCapa extends StatelessWidget {
-  const _CartasDaCapa();
+/// O logo e o nome, no alto da capa.
+class _NomeDoJogo extends StatelessWidget {
+  const _NomeDoJogo();
 
   @override
   Widget build(BuildContext context) {
@@ -184,78 +195,103 @@ class _CartasDaCapa extends StatelessWidget {
       header: true,
       label: 'Cartaralho',
       excludeSemantics: true,
-      child: SizedBox(
-        height: 250,
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              right: 48,
-              top: 0,
-              child: Transform.rotate(
-                angle: -0.06,
-                child: const CartaPreta(texto: 'O jogo de hoje é ____.'),
-              ),
-            ),
-            // Três carinhas espiam por trás da carta do nome.
-            Positioned(
-              left: 96,
-              top: 86,
-              child: Transform.rotate(
-                angle: 0.05,
-                child: const GrupoDeCarinhas(
-                  quantidade: 3,
-                  eixo: Axis.horizontal,
-                  passo: 62,
-                  child: Row(
-                    children: [
-                      AvatarDeJogador(nome: 'Ana', indice: 0, tamanho: 52),
-                      SizedBox(width: 4),
-                      AvatarDeJogador(nome: 'Bia', indice: 1, tamanho: 52),
-                      SizedBox(width: 4),
-                      AvatarDeJogador(nome: 'Caio', indice: 2, tamanho: 52),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: 72,
-              right: 0,
-              top: 128,
-              child: Transform.rotate(
-                angle: 0.05,
-                child: const _CartaDoNome(),
-              ),
-            ),
-          ],
+      child: Column(
+        children: [
+          const LogoCartaralho(tamanho: 120),
+          const SizedBox(height: 8),
+          Text(
+            'Cartaralho',
+            textAlign: TextAlign.center,
+            style: letraDaMarca(cor: Cores.de(context).tintaNaMesa),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Quatro carinhas no pé da capa, olhando em volta.
+class _CarinhasDaCapa extends StatelessWidget {
+  const _CarinhasDaCapa();
+
+  @override
+  Widget build(BuildContext context) {
+    return const ExcludeSemantics(
+      child: Center(
+        child: GrupoDeCarinhas(
+          quantidade: 4,
+          eixo: Axis.horizontal,
+          passo: 48,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AvatarDeJogador(nome: 'Ana', indice: 0, tamanho: 40),
+              SizedBox(width: 8),
+              AvatarDeJogador(nome: 'Bia', indice: 1, tamanho: 40),
+              SizedBox(width: 8),
+              AvatarDeJogador(nome: 'Caio', indice: 2, tamanho: 40),
+              SizedBox(width: 8),
+              AvatarDeJogador(nome: 'Duda', indice: 3, tamanho: 40),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _CartaDoNome extends StatelessWidget {
-  const _CartaDoNome();
+/// O botão principal com cara de adesivo: laranja, com uma sombra chapada na
+/// cor da tinta, deslocada para baixo e para a direita. Ao apertar, o botão
+/// desce até a sombra, como um adesivo sendo colado.
+class BotaoAdesivo extends StatefulWidget {
+  final VoidCallback? onPressed;
+  final Widget child;
+
+  const BotaoAdesivo({super.key, required this.onPressed, required this.child});
+
+  @override
+  State<BotaoAdesivo> createState() => _BotaoAdesivoState();
+}
+
+class _BotaoAdesivoState extends State<BotaoAdesivo> {
+  static const _deslocamento = 4.0;
+  bool _apertado = false;
+
+  void _apertar(bool apertado) {
+    if (_apertado != apertado) setState(() => _apertado = apertado);
+  }
 
   @override
   Widget build(BuildContext context) {
     final cores = Cores.de(context);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
-      decoration: BoxDecoration(
-        color: cores.carta,
-        borderRadius: BorderRadius.circular(Medidas.raioCarta),
-        boxShadow: const [
-          BoxShadow(color: Medidas.sombra, offset: Offset(0, 4)),
-        ],
-      ),
-      child: Text(
-        'Cartaralho',
-        style: Theme.of(context).textTheme.displaySmall?.copyWith(
-              color: cores.tintaNaCarta,
-              fontWeight: FontWeight.w800,
+    final d = _apertado ? 0.0 : _deslocamento;
+    return Padding(
+      padding:
+          const EdgeInsets.only(right: _deslocamento, bottom: _deslocamento),
+      child: Listener(
+        onPointerDown: (_) => _apertar(true),
+        onPointerUp: (_) => _apertar(false),
+        onPointerCancel: (_) => _apertar(false),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 90),
+          transform: Matrix4.translationValues(
+              _deslocamento - d, _deslocamento - d, 0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Medidas.raioBotao),
+            boxShadow: [
+              BoxShadow(color: cores.tintaNaMesa, offset: Offset(d, d)),
+            ],
+          ),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Medidas.raioBotao),
+              ),
             ),
+            onPressed: widget.onPressed,
+            child: widget.child,
+          ),
+        ),
       ),
     );
   }
