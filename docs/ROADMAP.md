@@ -207,6 +207,20 @@ deixava escolher o baralho.
   de jogo rola quando falta espaço (o botão do juiz não some mais); recarregar a página no
   meio da partida volta para a sala
 
+## Fase 3e — identidade Nanquim
+
+- [x] **Logo novo**: a dupla de cartas em adesivo (a preta espiando, a branca de sorriso de
+  canto com um caninho), escolhida num canva com seis ideias de ícone, fundos, cartas e
+  rostos. Desenhado pelo jogo (`lib/ui/marca.dart`); os PNGs e os ícones do Android
+  (adaptativo) e da web saem dele
+- [x] **Paleta papel e tinta**: capa e menus num papel creme (`Cores.papel`), a partida na
+  mesa escura; o vermelho da ação virou laranja ácido, com texto escuro. Contraste conferido
+  nas duas folhas
+- [x] **Capa nova**: logo, nome em Dela Gothic One, "Criar sala" com sombra de adesivo e
+  carinhas no pé
+- [ ] **Prints novos**: as imagens de `docs/imagens/` (fora a capa) ainda mostram o vermelho
+  e a mesa antiga
+
 ## Fase 4 — plataformas
 
 - [ ] **Projeto iOS completo**: falta o `Runner.xcodeproj` (recriar com

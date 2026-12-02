@@ -23,7 +23,8 @@ assets/baralhos/        as cartas do jogo, um JSON por pacote
 assets/sons/            efeitos sonoros (.wav), gerados por tool/gerar_sons.mjs; o volume de
                         cada um está em test/ui/sons_arquivos_test.dart
 assets/musicas/         músicas de fundo em loop (.wav), geradas por tool/gerar_musicas.mjs
-tool/                   scripts de apoio (Node), fora do app
+tool/                   scripts de apoio, fora do app: sons e músicas (Node) e o gerador dos
+                        PNGs do logo (gerar_logo.dart, roda pelo flutter test)
 docs/                   documentação longa, roadmap e imagens
 android/ ios/ macos/ web/  projetos de plataforma
 ```
@@ -52,9 +53,10 @@ android/ ios/ macos/ web/  projetos de plataforma
 - Quem é o juiz vem de `GameRoom.currentJudgeId` (`room.isJudge(id)`), não de um campo
   do jogador.
 - Cor só pelo tema: `Cores.de(context).mesa`, `.acao`, `.carta`... Nada de
-  `Color(0x...)` nem `Colors.xxx` (fora `Colors.transparent`) em tela ou widget. Carta se
-  desenha com `CartaPreta` e `CartaBranca` (`lib/ui/cartas.dart`). Regras visuais em
-  `docs/DESIGN.md`.
+  `Color(0x...)` nem `Colors.xxx` (fora `Colors.transparent`) em tela ou widget. Capa e
+  menus antes da partida ficam no papel (`NoPapel`); a partida, na noite. Só o logo usa as
+  cores fixas de `Marca`. Carta se desenha com `CartaPreta` e `CartaBranca`
+  (`lib/ui/cartas.dart`). Regras visuais em `docs/DESIGN.md`.
 - Ícone é `IconeFofo(Desenho.xxx)` (`lib/ui/icones.dart`), não `Icons.xxx`. Precisa de um
   novo? Desenhe no mesmo traço e com olhinhos, se couber.
 - Rótulo de botão em frase normal ("Criar sala", "Enviar carta"), nunca em Caixa De Título.
@@ -95,7 +97,8 @@ dart format lib test
 flutter test
 flutter build web
 flutter build apk --release       # o CI monta e anexa nas releases (JDK 17)
-dart run flutter_launcher_icons   # regera os ícones depois de trocar o logo
+flutter test tool/gerar_logo.dart # regera os PNGs do logo (docs/marca/) a partir de lib/ui/marca.dart
+dart run flutter_launcher_icons   # regera os ícones do app a partir desses PNGs
 node tool/gerar_sons.mjs          # regera os sons depois de mexer no script
 node tool/medir_sons.mjs          # mede volume, pico e pontas dos sons (sem ouvir)
 node tool/gerar_musicas.mjs       # regera as músicas de fundo (assets/musicas/)

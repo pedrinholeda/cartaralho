@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/marca/logo-carta-escura.png" width="128" alt="Ícone do Cartaralho: uma carta branca com cara de malandra e um ponto de exclamação vermelho, sobre fundo preto"></p>
+<p align="center"><img src="docs/marca/logo-dupla.png" width="128" alt="Ícone do Cartaralho: sobre papel creme, uma carta preta de olhos brancos e, na frente, uma carta branca de sorriso de canto com um caninho"></p>
 <h1 align="center">Cartaralho</h1>
 <p align="center"><em>O jogo de completar frases absurdas, para jogar com os amigos, cada um no seu celular.</em></p>
 <p align="center">
