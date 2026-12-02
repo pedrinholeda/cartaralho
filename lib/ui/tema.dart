@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Cores da Noite de jogo: a mesa é escura, como uma sala com a luz baixa; as
-/// cartas brilham em cima dela; o vermelho do logo aparece só onde há uma
-/// ação a fazer; o amarelo marca o juiz e quem ganhou. Motivos em
-/// docs/DESIGN.md.
+/// As cores fixas da marca (Nanquim: papel e tinta, com um laranja ácido). O
+/// logo usa estas; telas e widgets pedem as do tema, em [Cores].
+abstract final class Marca {
+  static const papel = Color(0xFFF5EFE6);
+  static const tinta = Color(0xFF16101C);
+  static const carta = Color(0xFFFFFFFF);
+
+  /// O laranja ácido. Um pouco mais escuro que o do canva (#FF6A2B) para o
+  /// contorno da carta escolhida passar de 3:1 sobre a carta branca.
+  static const acido = Color(0xFFF05A1A);
+}
+
+/// Cores do jogo. Duas folhas: [Cores.noite], a mesa escura onde a partida
+/// acontece, e [Cores.papel], a capa e os menus, claros como um baralho
+/// impresso. Nas duas, o laranja ácido aparece só onde há uma ação a fazer.
+/// Motivos em docs/DESIGN.md.
 @immutable
 class Cores extends ThemeExtension<Cores> {
   /// Fundo de todas as telas.
@@ -52,18 +64,35 @@ class Cores extends ThemeExtension<Cores> {
   });
 
   static const noite = Cores(
-    mesa: Color(0xFF1B1522),
-    superficie: Color(0xFF2A2233),
-    tintaNaMesa: Color(0xFFF3EEF7),
+    mesa: Color(0xFF18141D),
+    superficie: Color(0xFF2A2430),
+    tintaNaMesa: Marca.papel,
     tintaSuave: Color(0xFFB9AFC4),
-    carta: Color(0xFFFFFFFF),
-    tintaNaCarta: Color(0xFF16121A),
+    carta: Marca.carta,
+    tintaNaCarta: Marca.tinta,
     cartaPreta: Color(0xFF000000),
     tintaNaCartaPreta: Color(0xFFFFFFFF),
-    acao: Color(0xFFD7282F),
-    tintaNaAcao: Color(0xFFFFFFFF),
+    acao: Marca.acido,
+    tintaNaAcao: Marca.tinta,
     destaque: Color(0xFFFFC23A),
     tintaNoDestaque: Color(0xFF2B1A00),
+  );
+
+  /// A capa e os menus: papel creme e tinta quase preta. O amarelo não passa
+  /// de 3:1 sobre o papel, então aqui o destaque (foco do teclado) é a tinta.
+  static const papel = Cores(
+    mesa: Marca.papel,
+    superficie: Color(0xFFFFFFFF),
+    tintaNaMesa: Marca.tinta,
+    tintaSuave: Color(0xFF4F4757),
+    carta: Marca.carta,
+    tintaNaCarta: Marca.tinta,
+    cartaPreta: Color(0xFF000000),
+    tintaNaCartaPreta: Color(0xFFFFFFFF),
+    acao: Marca.acido,
+    tintaNaAcao: Marca.tinta,
+    destaque: Marca.tinta,
+    tintaNoDestaque: Marca.papel,
   );
 
   static Cores de(BuildContext context) =>
@@ -133,10 +162,10 @@ TextTheme _tipografia(TextTheme base, Color tinta) {
       .apply(bodyColor: tinta, displayColor: tinta);
 }
 
-ThemeData _tema(Cores cores) {
+ThemeData _tema(Cores cores, Brightness brilho) {
   final esquema = ColorScheme.fromSeed(
     seedColor: cores.acao,
-    brightness: Brightness.dark,
+    brightness: brilho,
   ).copyWith(
     surface: cores.mesa,
     onSurface: cores.tintaNaMesa,
@@ -185,6 +214,11 @@ ThemeData _tema(Cores cores) {
         minimumSize: altura,
         elevation: 0,
         textStyle: rotulo,
+        // No papel, o laranja sozinho não chega a 3:1 contra o creme: o
+        // contorno de tinta separa o botão (é também o estilo adesivo).
+        side: brilho == Brightness.light
+            ? BorderSide(color: cores.tintaNaMesa, width: 2)
+            : null,
       ).copyWith(shape: apertar),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -272,6 +306,24 @@ ThemeData _tema(Cores cores) {
   );
 }
 
-/// O tema do jogo. É um só, escuro: a noite é a identidade, não uma
-/// preferência do sistema.
-final tema = _tema(Cores.noite);
+/// O tema do jogo, escuro: a noite da mesa é a identidade, não uma preferência
+/// do sistema.
+final tema = _tema(Cores.noite, Brightness.dark);
+
+/// O tema claro da capa e dos menus ([NoPapel]).
+final temaPapel = _tema(Cores.papel, Brightness.light);
+
+/// Põe a tela no papel: a capa e os menus antes da partida.
+class NoPapel extends StatelessWidget {
+  final Widget child;
+
+  const NoPapel({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Theme(data: temaPapel, child: child);
+}
+
+/// O nome do jogo escrito com a letra da marca (Dela Gothic One), gorda e
+/// expressiva. Só no nome e em títulos grandes; o resto é Figtree.
+TextStyle letraDaMarca({double tamanho = 38, Color? cor}) =>
+    GoogleFonts.delaGothicOne(fontSize: tamanho, height: 1.05, color: cor);
