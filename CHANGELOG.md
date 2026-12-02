@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.14.0](https://github.com/pedrinholeda/cartaralho/compare/v0.13.0...v0.14.0) (2026-12-02)
+
+
+### Novidades
+
+* **ui:** capa e menus no papel, com o botão adesivo ([6476ded](https://github.com/pedrinholeda/cartaralho/commit/6476ded4f6c257828a2d77dbdeb296a8cb6f18a1))
+* **ui:** ícones do app e da web com o logo novo ([5099d10](https://github.com/pedrinholeda/cartaralho/commit/5099d105dc3a928742f367523f3bdf7c51d5b42c))
+* **ui:** logo da dupla de cartas desenhado pelo jogo ([1974c2a](https://github.com/pedrinholeda/cartaralho/commit/1974c2a642569c1fcb4773dc68a9e1b8e9b58b59))
+* **ui:** paleta papel e tinta com o laranja ácido na ação ([88445a3](https://github.com/pedrinholeda/cartaralho/commit/88445a3fbea5274c80cb241262cf6057195d1e4f))
+
+
+### Documentação
+
+* cadeia de fornecimento no guia de desenvolvimento e no roadmap ([818ec4e](https://github.com/pedrinholeda/cartaralho/commit/818ec4e7fce7fb6ace93eb88e7bbb739e937e4e8))
+* identidade Nanquim no design, no roadmap e no guia dos agentes ([638652e](https://github.com/pedrinholeda/cartaralho/commit/638652e573410dd8c4c614db566a9a319f39ccdf))
+* política de segurança com relato privado ([5b0f1d0](https://github.com/pedrinholeda/cartaralho/commit/5b0f1d0431807cab60de463559b5ed1b82812541))
+
 ## [0.13.0](https://github.com/pedrinholeda/cartaralho/compare/v0.12.0...v0.13.0) (2026-11-22)
 
 
