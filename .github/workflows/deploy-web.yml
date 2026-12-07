@@ -30,7 +30,7 @@ jobs:
       TEM_SEGREDO: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CARTARALHO != '' }}
       PUBLICA: ${{ github.event_name != 'pull_request' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
